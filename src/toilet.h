@@ -36,7 +36,13 @@ struct toilet_context
     unsigned int *lookup;
 
     /* Render filters */
-    void (**filters)(struct toilet_context *);
+    struct
+    {
+        void (*function)(struct toilet_context *, void const *,
+                         char const *);
+        void const *data;
+        char *arg;
+    } *filters;
     unsigned int nfilters;
 };
 
