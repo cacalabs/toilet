@@ -1,5 +1,5 @@
 
-EXTRA_DIST = check-source check-fonts
+EXTRA_DIST = check-source check-fonts check-filters
 
-TESTS = check-source check-fonts
+TESTS = check-source check-fonts check-filters
 

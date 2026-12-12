@@ -1,0 +1,51 @@
+#!/bin/sh
+
+#
+# Check the filter registry: palettes, arguments, chaining, errors
+#
+
+TOILET="../src/toilet -d ../fonts -f future"
+nfails=0
+
+fail()
+{
+  echo "error: $1"
+  nfails=$(($nfails + 1))
+}
+
+# every palette is listed and colourises
+for p in rainbow metal neon sunset ice toxic candy ember vapor \
+         phosphor ultraviolet blood; do
+  $TOILET -F list | grep -q "\"$p\"" || fail "palette $p not listed"
+  $TOILET -F "$p" Hello | grep -q "$(printf '\033')" \
+    || fail "palette $p produced no colour"
+done
+
+# chaining and =arguments
+$TOILET -F crop:neon=line:border Hello >/dev/null \
+  || fail "crop:neon=line:border failed"
+for mode in column wide line diag; do
+  $TOILET -F "neon=$mode" Hello >/dev/null \
+    || fail "neon=$mode failed"
+done
+
+# modes actually change the output
+a=$($TOILET -F neon=column Hello | md5sum)
+b=$($TOILET -F neon=line Hello | md5sum)
+test "$a" != "$b" || fail "neon=column and neon=line are identical"
+
+# errors are errors
+$TOILET -F sparkle Hello >/dev/null 2>&1 \
+  && fail "unknown filter sparkle was accepted"
+$TOILET -F neon=spiral Hello >/dev/null 2>&1 \
+  && fail "unknown palette mode spiral was accepted"
+$TOILET -F crop=3 Hello >/dev/null 2>&1 \
+  && fail "argument to crop was accepted"
+
+echo "$nfails filter errors"
+
+if test "$nfails" != "0"; then
+  exit 1
+fi
+
+exit 0

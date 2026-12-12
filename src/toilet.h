@@ -38,8 +38,10 @@ struct toilet_context
     /* Render filters */
     struct
     {
-        void (*function)(struct toilet_context *, void const *);
+        void (*function)(struct toilet_context *, void const *,
+                         char const *);
         void const *data;
+        char *arg;
     } *filters;
     unsigned int nfilters;
 };

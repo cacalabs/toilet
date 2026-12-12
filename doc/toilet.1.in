@@ -110,6 +110,33 @@ are shortcuts to commonly used filters that are guaranteed to exist. Several
 .B \-F
 flags can also be specified on the command line, in which case filters will
 be applied in order of appearance.
+
+Colour palette filters
+.RI ( rainbow ,
+.IR metal ,
+.IR neon ,
+.IR sunset ,
+.IR ice ,
+.IR toxic ,
+.IR candy ,
+.IR ember ,
+.IR vapor ,
+.IR phosphor ,
+.IR ultraviolet
+and
+.IR blood )
+accept an optional mode argument after an equals sign, as in
+.IR crop:neon=line:border .
+The modes are
+.B column
+(colour rotates every two columns),
+.B wide
+(every six columns),
+.B line
+(one colour per row) and
+.B diag
+(column rotation offset by row). Without a mode, each palette uses its
+own default geometry.
 .TP
 .B \-E, \-\-export <format>
 .PD 0

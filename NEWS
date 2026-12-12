@@ -1,3 +1,9 @@
+New in unreleased:
+ - new colour palette filters: neon, sunset, ice, toxic, candy, ember,
+   vapor, phosphor, ultraviolet, blood
+ - palette filters accept a mode argument: -F neon=line
+   (column, wide, line, diag)
+
 New in 0.3:
  - most of the code was moved to libcaca
  - terminal width support was fixed
